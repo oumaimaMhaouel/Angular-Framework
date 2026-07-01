@@ -1,0 +1,47 @@
+<div class="card mt-3">
+  <div class="card-body">
+    <h5 class="card-title">Liste des produits</h5>
+
+    @if (products) {
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Prix</th>
+            <th>Quantité</th>
+            <th>Sélectionné</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of products; track product.id) {
+            <tr>
+              <td>{{ product.id }}</td>
+              <td>{{ product.name }}</td>
+              <td>{{ product.price | number: '1.2-2' }}</td>
+              <td>{{ product.quantity }}</td>
+              <td>
+                @if (product.selected) {
+                  <i class="bi bi-check-circle-fill text-success"></i>
+                } @else {
+                  <i class="bi bi-x-circle-fill text-secondary"></i>
+                }
+              </td>
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-outline-danger btn-sm"
+                  (click)="handleDelete(product)"
+                  title="Supprimer"
+                >
+                  <i class="bi bi-trash"></i>
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</div>
